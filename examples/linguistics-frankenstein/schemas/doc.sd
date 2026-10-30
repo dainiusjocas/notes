@@ -1,0 +1,18 @@
+schema doc {
+  field language type string {
+    indexing: "en" | set_language
+  }
+  document doc {
+    field text type string {
+      indexing: index | summary
+    }
+  }
+  document-summary tokens {
+    from-disk
+    summary text {}
+    summary text_tokens {
+      source: text
+      tokens
+    }
+  }
+}
