@@ -1,0 +1,4 @@
+schema doc_lucene inherits doc_opennlp {
+    # everything is identical to doc
+    document doc_lucene inherits doc_opennlp {}
+}

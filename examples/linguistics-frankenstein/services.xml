@@ -22,10 +22,17 @@
     <search/>
   </container>
 
-  <content id="content" version="1.0">
+  <content id="content-opennlp" version="1.0">
     <min-redundancy>1</min-redundancy>
     <documents>
-      <document type="doc" mode="index"/>
+      <document type="doc_opennlp" mode="index"/>
+      <document-processing cluster="opennlp"/>
+    </documents>
+  </content>
+  <content id="content-lucene" version="1.0">
+    <min-redundancy>1</min-redundancy>
+    <documents>
+      <document type="doc_lucene" mode="index"/>
       <document-processing cluster="lucene"/>
     </documents>
   </content>

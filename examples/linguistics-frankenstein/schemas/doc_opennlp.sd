@@ -1,8 +1,8 @@
-schema doc {
+schema doc_opennlp {
   field language type string {
     indexing: "en" | set_language
   }
-  document doc {
+  document doc_opennlp {
     field text type string {
       indexing: index | summary
     }
