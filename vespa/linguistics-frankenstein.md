@@ -1,21 +1,18 @@
 ---
 thumbnail: _static/linguistics-frankenstein.png
 title: Migrating from OpenNLP to LuceneLinguistics
-date: 2026-08-20
+date: 2026-11-20
 ---
 
 ## TL;DR: migrating to Lucene Linguistics has a fast path
 
 ## Context
 
-The question which Vespa Linguistics implementation to use is not the first one in the adoption story.
+The question which Vespa Linguistics implementation to use is not the first one in the Vespa adoption story.
 OpenNLP ships by default and works out of the box doing seemingly the right thing.
-But once you need some clever trickery with how the text is processed, you'll learn pretty fast that OpenNLP linguistics provide almost no configuration options.
+But once you need some clever trickery with how the text is processed, you'll learn pretty fast that OpenNLP linguistics provide almost no configuration options: no stopword lists, no synonyms, etc.
 
-E.g., you need elementwise BM25 scores on some array of arrays of identifier that have some characters which OpenNLP splits on. 
-You might try to replace those chars by some other chars with indexing script, but what to do with queries?
-
-But the selection is highly consequential.
+But the selection of the linguistics is highly consequential.
 There is only one Linguistics that is active in a container cluster.
 If you switch linguistics libraries on a live system you might have inconsistent matching: index if full of tokens. 
 
@@ -54,4 +51,8 @@ A: You can just grab this jar, put it into the `components/` directory and start
 Q: Any other way?
 A: Your custom linguistics can get the job done. You just need to invest a way to configure how tokens are produced under language/profile. Exactly what Lucene Linguistics already provides.
 
-Q: 
+Q:
+
+
+E.g., you need elementwise BM25 scores on some array of arrays of identifier that have some characters which OpenNLP splits on.
+You might try to replace those chars by some other chars with indexing script, but what to do with queries?
